@@ -1,0 +1,32 @@
+{
+    "name": "satoshi-agent",
+    "version": "1.0.0",
+    "description": "SatoshisEye AI Trading Agent on Internet Computer - Multi-Bounty Submission",
+    "main": "src/satoshi_agent/index.ts",
+    "scripts": {
+        "build": "npx azle satoshi_agent",
+        "deploy": "dfx deploy",
+        "deploy:local": "dfx start --background && dfx deploy",
+        "test": "vitest run",
+        "canister:call": "dfx canister call satoshi_agent"
+    },
+    "dependencies": {
+        "azle": "0.18.5"
+    },
+    "devDependencies": {
+        "@types/node": "^20.10.0",
+        "typescript": "^5.3.0",
+        "vitest": "^1.1.0"
+    },
+    "keywords": [
+        "icp",
+        "internet-computer",
+        "chain-fusion",
+        "ai-agent",
+        "bitcoin",
+        "defi",
+        "restaking"
+    ],
+    "author": "SatoshisEye Team",
+    "license": "MIT"
+}

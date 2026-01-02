@@ -1,0 +1,16 @@
+{
+    "canisters": {
+        "satoshi_agent": {
+            "type": "motoko",
+            "main": "src/satoshi_agent/main.mo"
+        }
+    },
+    "defaults": {
+        "build": {
+            "args": "",
+            "packtool": ""
+        }
+    },
+    "output_env_file": ".env",
+    "version": 1
+}

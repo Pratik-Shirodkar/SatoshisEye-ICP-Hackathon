@@ -1,0 +1,93 @@
+type RestakingOpportunity = record {
+    from_protocol : text;
+    to_protocol : text;
+    from_name : text;
+    to_name : text;
+    from_apy : float64;
+    to_apy : float64;
+    apy_differential : float64;
+    amount_btc : float64;
+    gas_fees : float64;
+    annual_profit : float64;
+    net_profit : float64;
+    roi_percent : float64;
+    timestamp : text;
+};
+
+type AIDecision = record {
+    action : text;
+    from_protocol : opt text;
+    to_protocol : opt text;
+    amount_btc : float64;
+    confidence : float64;
+    reasoning : text;
+    timestamp : text;
+};
+
+type AuditLogEntry = record {
+    id : text;
+    timestamp : text;
+    action_type : text;
+    details : text;
+    wallet_address : opt text;
+    signature_hash : opt text;
+    success : bool;
+};
+
+type BTCAddress = record {
+    address : text;
+    derivation_path : text;
+    public_key_hex : text;
+};
+
+type TradingConfig = record {
+    max_single_trade_btc : float64;
+    min_roi_threshold : float64;
+    auto_execute_enabled : bool;
+    require_ai_approval : bool;
+    allowed_protocols : vec text;
+};
+
+type AccessRule = record {
+    wallet_address : text;
+    max_trade_amount_btc : float64;
+    allowed_protocols : vec text;
+    requires_multi_sig : bool;
+    created_at : text;
+};
+
+type SignedTx = record {
+    txHex : text;
+    signature : text;
+};
+
+type CanisterInfo = record {
+    name : text;
+    version : text;
+    description : text;
+    bounties : vec text;
+};
+
+type HealthStatus = record {
+    status : text;
+    timestamp : text;
+};
+
+service : {
+    // Query methods
+    info : () -> (CanisterInfo) query;
+    getTradingConfig : () -> (TradingConfig) query;
+    getAccessRule : (text) -> (opt AccessRule) query;
+    getAuditLog : (nat64) -> (vec AuditLogEntry) query;
+    health : () -> (HealthStatus) query;
+    
+    // Update methods
+    getOpportunities : () -> (vec RestakingOpportunity);
+    getTopOpportunities : () -> (vec RestakingOpportunity);
+    getAIDecision : (opt text, float64) -> (AIDecision);
+    askAI : (text) -> (text);
+    getBTCAddress : () -> (BTCAddress);
+    createSignedRestakingTx : (text, text, float64, text) -> (SignedTx);
+    setTradingConfig : (TradingConfig) -> (TradingConfig);
+    setAccessRule : (AccessRule) -> (bool);
+}
